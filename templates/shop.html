@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_card.html" import card %}
+{% block content %}
+<form class="row g-2 box">
+  <input type="hidden" name="q" value="{{ a.get('q', '') }}">
+  {% for key, label, options in [('category', 'Category', categories),
+                                 ('colour', 'Colour', colours), ('size', 'Size', sizes)] %}
+  <div class="col-6 col-md-2">
+    <select name="{{ key }}" class="form-select">
+      <option value="">{{ label }}</option>
+      {% for o in options %}<option {{ 'selected' if a.get(key) == o }}>{{ o }}</option>{% endfor %}
+    </select>
+  </div>
+  {% endfor %}
+  <div class="col-6 col-md-2">
+    <input name="max_price" type="number" min="0" class="form-control" placeholder="Max ₹" value="{{ a.get('max_price', '') }}">
+  </div>
+  <div class="col-6 col-md-2">
+    <select name="sort" class="form-select">
+      {% for v, l in [('', 'Newest'), ('low', 'Price: kami te jast'), ('high', 'Price: jast te kami'), ('popular', 'Popular')] %}
+        <option value="{{ v }}" {{ 'selected' if a.get('sort', '') == v }}>{{ l }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-6 col-md-2"><button class="btn btn-maroon w-100">Filter</button></div>
+</form>
+<h2 class="heading">{{ products|length }} Products</h2>
+<div class="row g-3">
+  {% for p in products %}{{ card(p) }}{% else %}<p>Kahi sapadla nahi.</p>{% endfor %}
+</div>
+{% endblock %}

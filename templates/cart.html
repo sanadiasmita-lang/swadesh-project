@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="heading">🛒 Tumcha Cart</h2>
+{% for x in lines %}
+<div class="box d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+  <div><strong>{{ x.p.name }}</strong><br><small>{{ x.size }} · {{ x.p.price|inr }}</small></div>
+  <form method="post" action="{{ url_for('update_cart') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="key" value="{{ x.key }}">
+    <button class="btn btn-sm btn-outline-dark" name="action" value="minus">−</button>
+    <span class="mx-2">{{ x.qty }}</span>
+    <button class="btn btn-sm btn-outline-dark" name="action" value="plus">+</button>
+    <button class="btn btn-sm btn-danger ms-2" name="action" value="remove">Remove</button>
+  </form>
+  <strong>{{ x.total|inr }}</strong>
+</div>
+{% else %}
+<p>Cart rikama aahe. <a href="{{ url_for('shop') }}">Kharedi suru kara</a></p>
+{% endfor %}
+{% if lines %}
+<div class="text-end">
+  <h3>Total: {{ total|inr }}</h3>
+  <a class="btn btn-maroon" href="{{ url_for('checkout') }}">Checkout</a>
+</div>
+{% endif %}
+{% endblock %}

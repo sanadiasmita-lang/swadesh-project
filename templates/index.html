@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_card.html" import card %}
+{% block content %}
+<div id="hero" class="carousel slide hero" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    {% for icon, title, text, cat in [
+        ('🪷', 'स्वदेश', 'Swadeshi Abhiman, Paramparik Fashion', ''),
+        ('🥻', 'सणांचा खास संग्रह', 'Festival Collection: Saree, Lehenga, Kurta', 'Women'),
+        ('🏺', 'हातांनी घडवलेली कला', 'Handmade crafts for your home', 'Handicraft')] %}
+    <div class="carousel-item {{ 'active' if loop.first }}">
+      <div class="slide">
+        <div class="art">{{ icon }}</div>
+        <h1>{{ title }}</h1>
+        <p>{{ text }}</p>
+        <a class="btn btn-gold" href="{{ url_for('shop', category=cat) }}">Kharedi kara</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#hero" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+  <button class="carousel-control-next" type="button" data-bs-target="#hero" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+</div>
+
+<h2 class="heading">Categories</h2>
+<div class="row g-3 text-center">
+  {% for c, icon in [('Women', '🥻'), ('Men', '👘'), ('Kids', '🧒'), ('Handicraft', '🪔')] %}
+  <div class="col-3">
+    <a class="cat" href="{{ url_for('shop', category=c) }}"><span>{{ icon }}</span>{{ c }}</a>
+  </div>
+  {% endfor %}
+</div>
+
+<h2 class="heading">✨ Festival Collection</h2>
+<div class="row g-3">{% for p in festive %}{{ card(p) }}{% endfor %}</div>
+
+<h2 class="heading">🏆 Best Sellers</h2>
+<div class="row g-3">{% for p in best %}{{ card(p) }}{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="heading">About Swadesh</h2>
+<div class="row g-3">
+  {% for icon, title, text in [
+      ('📖', 'Our Story', 'स्वदेश हे भारतीय परंपरा आणि स्थानिक कारागिरांना जोडणारे व्यासपीठ आहे.'),
+      ('🎯', 'Our Mission', 'Connect Indian customers with local sellers and artisans.'),
+      ('🌏', 'Our Vision', 'Every Indian craft should find its customer.'),
+      ('🤝', 'Why Choose Swadesh', 'Traditional products, local sellers and a simple shopping experience.')] %}
+    <div class="col-md-6">
+      <div class="card panel p-4 h-100 text-center">
+        <div class="fs-1">{{ icon }}</div><h4 class="brand">{{ title }}</h4><p>{{ text }}</p>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="heading">📦 My Orders</h2>
+{% for o in orders %}
+<div class="box mb-3">
+  <strong>Order #{{ o.id }}</strong> · {{ o.created }}
+  <span class="badge bg-warning text-dark">{{ o.status }}</span>
+  {% for i in items[o.id] %}<div>{{ i.name }} ({{ i.size }}) × {{ i.qty }}</div>{% endfor %}
+  <strong>{{ o.total|inr }}</strong> · {{ o.payment }}
+</div>
+{% else %}
+<p>Ajun order nahi.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_card.html" import card, visual %}
+{% block content %}
+<div class="row g-4 box">
+  <div class="col-md-6">{{ visual(p, true) }}</div>
+  <div class="col-md-6">
+    <h2>{{ p.name }}</h2>
+    <h3>{{ p.price|inr }} {% if p.mrp > p.price %}<del>{{ p.mrp|inr }}</del>{% endif %}</h3>
+    <p>Colour: <strong>{{ p.colour }}</strong></p>
+    <form method="post" action="{{ url_for('add_to_cart', pid=p.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mb-3">
+        {% for s in p.sizes.split(',') %}
+          <input type="radio" class="btn-check" name="size" id="s{{ loop.index }}" value="{{ s }}" {{ 'checked' if loop.first }}>
+          <label class="btn btn-outline-dark" for="s{{ loop.index }}">{{ s }}</label>
+        {% endfor %}
+      </div>
+      <button class="btn btn-gold">🛒 Add to Cart</button>
+      <button class="btn btn-maroon" name="buy" value="1">⚡ Buy Now</button>
+    </form>
+    <hr>
+    <h5>वर्णन</h5><p>{{ p.desc_mr }}</p>
+    <h5>Description</h5><p>{{ p.desc_en }}</p>
+  </div>
+</div>
+<h2 class="heading">He pan bagha</h2>
+<div class="row g-3">{% for r in related %}{{ card(r) }}{% endfor %}</div>
+{% endblock %}

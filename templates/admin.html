@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="heading">{{ 'Edit' if edit else 'Add' }} Product</h2>
+<form method="post" enctype="multipart/form-data" class="row g-2 box"
+      action="{{ url_for('save_product', pid=edit.id) if edit else url_for('save_product') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-md-4"><input name="name" class="form-control" placeholder="Name" value="{{ edit.name if edit }}" required></div>
+  <div class="col-md-2">
+    <select name="category" class="form-select">
+      {% for c in categories %}<option {{ 'selected' if edit and edit.category == c }}>{{ c }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2"><input name="price" type="number" min="1" class="form-control" placeholder="Price" value="{{ edit.price|int if edit }}" required></div>
+  <div class="col-md-2"><input name="mrp" type="number" min="1" class="form-control" placeholder="MRP" value="{{ edit.mrp|int if edit }}" required></div>
+  <div class="col-md-2"><input name="colour" class="form-control" placeholder="Colour" value="{{ edit.colour if edit }}" required></div>
+  <div class="col-12">
+    {% for s in ['S', 'M', 'L', 'XL', 'Free Size'] %}
+      <label class="me-3"><input type="checkbox" name="sizes" value="{{ s }}" {{ 'checked' if edit and s in edit.sizes.split(',') }}> {{ s }}</label>
+    {% endfor %}
+    <label><input type="checkbox" name="festive" {{ 'checked' if edit and edit.festive }}> Festival Collection</label>
+  </div>
+  <div class="col-md-6"><textarea name="desc_mr" class="form-control" placeholder="मराठी वर्णन">{{ edit.desc_mr if edit }}</textarea></div>
+  <div class="col-md-6"><textarea name="desc_en" class="form-control" placeholder="English description">{{ edit.desc_en if edit }}</textarea></div>
+  <div class="col-md-2"><input name="icon" class="form-control" placeholder="Emoji" value="{{ edit.icon if edit }}"></div>
+  <div class="col-md-6"><input name="photo" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-control"></div>
+  <div class="col-md-4"><button class="btn btn-maroon w-100">Save</button></div>
+</form>
+
+<h2 class="heading">Products</h2>
+<div class="table-responsive box">
+<table class="table align-middle">
+  {% for p in products %}
+  <tr>
+    <td>{{ p.icon }} {{ p.name }}</td><td>{{ p.category }}</td><td>{{ p.price|inr }}</td>
+    <td class="text-end text-nowrap">
+      <a class="btn btn-sm btn-gold" href="{{ url_for('admin', pid=p.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('delete_product', pid=p.id) }}" class="d-inline" onsubmit="return confirm('Delete karaycha?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-sm btn-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+
+<h2 class="heading">Orders</h2>
+{% for o in orders %}
+<div class="box mb-2">
+  <strong>#{{ o.id }}</strong> {{ o.name }}, {{ o.phone }} · {{ o.total|inr }} · {{ o.payment }} {{ o.upi_ref }}
+  <div>{{ o.address }}, {{ o.city }} - {{ o.pincode }}</div>
+  <form method="post" action="{{ url_for('update_order', oid=o.id) }}" class="d-flex gap-2 mt-1">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <select name="status" class="form-select form-select-sm w-auto">
+      {% for s in statuses %}<option {{ 'selected' if o.status == s }}>{{ s }}</option>{% endfor %}
+    </select>
+    <button class="btn btn-sm btn-maroon">Update</button>
+  </form>
+</div>
+{% endfor %}
+{% endblock %}

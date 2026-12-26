@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-7">
+    <form method="post" class="box">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h4>Delivery Address</h4>
+      <input name="name" class="form-control mb-2" placeholder="Purna nav" value="{{ request.form.get('name', g.user.name) }}" required>
+      <input name="phone" class="form-control mb-2" placeholder="Mobile (10 digit)" pattern="[6-9][0-9]{9}" value="{{ request.form.get('phone', '') }}" required>
+      <textarea name="address" class="form-control mb-2" placeholder="Address" required>{{ request.form.get('address', '') }}</textarea>
+      <input name="city" class="form-control mb-2" placeholder="City" value="{{ request.form.get('city', '') }}" required>
+      <input name="pincode" class="form-control mb-3" placeholder="Pincode" pattern="[0-9]{6}" value="{{ request.form.get('pincode', '') }}" required>
+      <h4>Payment</h4>
+      <label class="d-block"><input type="radio" name="payment" value="COD" checked> Cash on Delivery</label>
+      <label class="d-block"><input type="radio" name="payment" value="UPI"> UPI</label>
+      <div class="alert alert-warning mt-2">
+        UPI: <strong>{{ upi }}</strong> var {{ total|inr }} pathva, mag UTR number taka.
+        <input name="upi_ref" class="form-control mt-2" placeholder="12 digit UTR" maxlength="12">
+      </div>
+      <button class="btn btn-maroon w-100">Order Confirm kara</button>
+    </form>
+  </div>
+  <div class="col-md-5">
+    <div class="box">
+      <h4>Bill</h4>
+      {% for x in lines %}
+        <div class="d-flex justify-content-between"><span>{{ x.p.name }} × {{ x.qty }}</span><span>{{ x.total|inr }}</span></div>
+      {% endfor %}
+      <hr><h4>Total: {{ total|inr }}</h4>
+    </div>
+  </div>
+</div>
+{% endblock %}

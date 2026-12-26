@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4 justify-content-center">
+  {% for action, title in [('login', 'Login'), ('signup', 'Signup')] %}
+  <div class="col-md-5">
+    <form method="post" class="box">
+      <h3>{{ title }}</h3>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if action == 'signup' %}<input name="name" class="form-control mb-2" placeholder="Nav" required>{% endif %}
+      <input name="email" type="email" class="form-control mb-2" placeholder="Email" required>
+      <input name="password" type="password" class="form-control mb-3" placeholder="Password" minlength="8" required>
+      <button class="btn btn-maroon w-100" name="action" value="{{ action }}">{{ title }}</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

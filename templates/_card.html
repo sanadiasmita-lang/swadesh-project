@@ -1,0 +1,26 @@
+{% macro visual(p, big=false) %}
+  <div class="visual {{ 'big' if big }}">
+    {% if p.image %}
+      <img src="{{ url_for('static', filename='uploads/' + p.image) }}" alt="{{ p.name }}">
+    {% else %}
+      <span>{{ p.icon }}</span>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{% macro card(p) %}
+<div class="col-6 col-md-3">
+  <a class="pcard" href="{{ url_for('product', pid=p.id) }}">
+    {{ visual(p) }}
+    <div class="p-2">
+      <div class="title">{{ p.name }}</div>
+      <strong>{{ p.price|inr }}</strong>
+      {% if p.mrp > p.price %}
+        <del>{{ p.mrp|inr }}</del>
+        <span class="off">{{ ((1 - p.price / p.mrp) * 100)|round|int }}% off</span>
+      {% endif %}
+      <div class="meta">{{ p.category }} · {{ p.colour }}</div>
+    </div>
+  </a>
+</div>
+{% endmacro %}
